@@ -54,10 +54,10 @@ export function withDevToContentListLoader(): Provider {
   return {
     provide: CONTENT_LIST_LOADER,
     useFactory() {
+      // Get local content files within the injection context
+      const localPosts = injectContentFiles();
+
       return async () => {
-        // Get local content files
-        const localPosts = injectContentFiles();
-        
         // Convert dev.to posts to ContentFile format
         const devToContentFiles = devToPosts.map(devToArticleToContentFile);
         
@@ -76,10 +76,10 @@ export function withDevToContentFileLoader(): Provider {
   return {
     provide: CONTENT_FILE_LOADER,
     useFactory() {
+      // Get local content files map within the injection context
+      const localFilesMap = injectContentFilesMap();
+
       return async () => {
-        // Get local content files map
-        const localFilesMap = injectContentFilesMap();
-        
         // Create a map for dev.to posts
         const devToFilesMap: Record<string, () => Promise<string>> = {};
         
