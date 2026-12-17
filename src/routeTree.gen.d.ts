@@ -128,6 +128,11 @@ declare module '@analogjs/router' {
       params: Record<string, never>;
       query: Record<string, string | string[] | undefined>;
     };
+    "/content": {
+      params: Record<string, never>;
+      query: Record<string, string | string[] | undefined>;
+      routeMeta: typeof import("./app/pages/content.page").routeMeta;
+    };
     "/live": {
       params: Record<string, never>;
       query: Record<string, string | string[] | undefined>;
@@ -135,6 +140,7 @@ declare module '@analogjs/router' {
     "/talks": {
       params: Record<string, never>;
       query: Record<string, string | string[] | undefined>;
+      routeMeta: typeof import("./app/pages/talks.page").routeMeta;
     };
     "/blog/posts/[slug]": {
       params: { slug: string };

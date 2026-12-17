@@ -30,15 +30,15 @@ import { ThemeService } from '../services/theme.service';
             >Live Streams</a
           >
         </div> -->
-        <!-- <div>
+        <div>
           <a
-            linkTo="/talks"
+            linkTo="/content"
             routerLinkActive="text-blue-200 dark:text-blue-300"
             [routerLinkActiveOptions]="{ exact: false }"
-            title="Talks"
-            >Talks</a
+            title="Content"
+            >Content</a
           >
-        </div> -->
+        </div>
         <div>
           <a
             linkTo="/about"
