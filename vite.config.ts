@@ -6,6 +6,7 @@ import angular from '@analogjs/vite-plugin-angular';
 import { nitro } from 'nitro/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { devToPostsPlugin, getDevToSlugs } from './vite-plugins/devto-posts';
+import { youtubeVideosPlugin } from './vite-plugins/youtube-videos';
 
 // Only run in Netlify CI
 let base = process.env['URL'] || 'http://localhost:5173';
@@ -31,6 +32,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     devToPostsPlugin(),
+    youtubeVideosPlugin(),
     analog({
       content: {
         highlighter: 'shiki',
@@ -52,7 +54,7 @@ export default defineConfig(({ mode }) => ({
             '/',
             '/about',
             '/blog',
-            '/talks',
+            '/content',
             // Local content posts
             {
               contentDir: '/src/content',
